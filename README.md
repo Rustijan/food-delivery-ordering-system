@@ -172,8 +172,6 @@ To put the site online, follow the [PythonAnywhere deployment guide](PYTHONANYWH
 
 ## Team
 
-| | |
-| --- | --- |
-| **Rustijan** | [@Rustijan](https://github.com/Rustijan) |
-| **Alisher** | [@AlisherOP](https://github.com/AlisherOP) |
-| **Mehrovar Bozidov** | |
+- **Rustijan** · [@Rustijan](https://github.com/Rustijan)
+- **Alisher** · [@AlisherOP](https://github.com/AlisherOP)
+- **Mehrovar Bozidov**
