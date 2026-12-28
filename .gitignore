@@ -43,3 +43,6 @@ node_modules/
 
 # Local demo credentials (never commit)
 OWNER_LOGINS.txt
+
+# Generated knowledge graph
+graphify-out/
