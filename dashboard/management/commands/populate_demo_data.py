@@ -113,6 +113,16 @@ class Command(BaseCommand):
             },
         )
 
+        # Orders are refused while a restaurant is closed, so give the demo
+        # restaurants all-day hours unless they already have their own.
+        for restaurant in (rest1, rest2, rest3):
+            for day in OpeningHour.DayOfWeek.values:
+                OpeningHour.objects.get_or_create(
+                    restaurant=restaurant,
+                    day_of_week=day,
+                    defaults={"open_time": time(0, 0), "close_time": time(23, 59)},
+                )
+
         # 4. Food Products
         cat_burgers, _ = FoodCategory.objects.get_or_create(restaurant=rest1, name="Burgers")
         cat_sides, _ = FoodCategory.objects.get_or_create(restaurant=rest1, name="Sides & Drinks")

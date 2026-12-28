@@ -62,11 +62,11 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-In `.env`, set `USE_SQLITE=True` to skip setting up PostgreSQL. Then create the database, load the demo data and start the server:
+The example `.env` uses SQLite, so there is no database to set up. Create the tables, load the demo data and start the server:
 
 ```powershell
 python manage.py migrate
-python manage.py seed_menus
+python manage.py populate_demo_data
 python manage.py seed_reviews
 python manage.py runserver
 ```
@@ -74,6 +74,8 @@ python manage.py runserver
 Open http://127.0.0.1:8000. You can sign up as a customer, or log in as a demo restaurant owner with `owner_marco` / `pass1234`. To use the staff pages, create an admin with `python manage.py createsuperuser`.
 
 The demo accounts and default settings are for local development only.
+
+To put it online, see [Deploying to PythonAnywhere](PYTHONANYWHERE_DEPLOY.md).
 
 ## Run the tests
 

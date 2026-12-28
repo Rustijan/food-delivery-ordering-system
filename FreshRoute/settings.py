@@ -14,6 +14,8 @@ import os
 import sys
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -32,6 +34,10 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-urzurolkix&)i$o0uyu(1nd=bv
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
+
+# The fallback key above is public, so a live site must set its own.
+if not DEBUG and not os.getenv('SECRET_KEY'):
+    raise ImproperlyConfigured('Set SECRET_KEY in .env when DEBUG is False.')
 
 ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', '*').split(',') if h.strip()]
 
