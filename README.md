@@ -54,8 +54,8 @@ The full data model is in the [ER diagram](database_er_diagram.md).
 You need Python 3.12 or newer. The commands below are for Windows PowerShell.
 
 ```powershell
-git clone https://github.com/Rustijan/FreshRoute.git
-cd FreshRoute
+git clone https://github.com/Rustijan/food-delivery-ordering-system.git
+cd food-delivery-ordering-system
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
