@@ -16,7 +16,7 @@
 
 [Try it](#try-it-live) · [Screenshots](#screenshots) · [Features](#features) · [My contributions](#my-contributions) · [How it works](#how-it-works) · [Run it locally](#run-it-locally)
 
-<a href="https://rustijan.pythonanywhere.com"><img src="docs/screenshots/home.jpg" alt="FreshRoute home page with the headline Delicious food, delivered to your door in minutes" width="100%"></a>
+<a href="https://rustijan.pythonanywhere.com"><img src="docs/screenshots/home-page.jpg" alt="FreshRoute home page with the headline Delicious food, delivered to your door in minutes" width="100%"></a>
 
 </div>
 
