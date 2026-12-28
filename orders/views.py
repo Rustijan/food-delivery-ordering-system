@@ -434,9 +434,8 @@ def leave_review(request, order_id):
 
 @customer_facing_page
 def home(request):
-    from django.utils import timezone
     from delivery.models import DeliveryZone
-    from orders.models import Coupon, Order
+    from orders.models import Order
     from restaurants.models import FoodCategory, FoodProduct, Restaurant
 
     restaurants = (
@@ -463,14 +462,6 @@ def home(request):
     for restaurant in restaurants:
         orderable = [p for p in restaurant.products.all() if p.is_available and not p.is_archived]
         restaurant.cuisines = restaurant_cuisines(restaurant, orderable)
-    top_coupon = (
-        Coupon.objects.filter(
-            is_active=True,
-            valid_until__gte=timezone.now(),
-        )
-        .select_related("restaurant")
-        .first()
-    )
 
     user_address = None
     if request.user.is_authenticated:
@@ -483,7 +474,6 @@ def home(request):
         "categories": categories,
         "featured_products": featured_products,
         "cuisine_pills": cuisine_pills(restaurants),
-        "top_coupon": top_coupon,
         "user_address": user_address,
     }
     return render(request, "orders/index.html", context)
